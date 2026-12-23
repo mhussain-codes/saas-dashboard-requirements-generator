@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SaaS Dashboard Requirements Generator | School, Hospital and Shop Systems</title>
+<meta name="description" content="Free browser tool that turns your school, hospital or shop idea into a clear SaaS dashboard requirements brief: roles, modules, reports, billing and launch checks.">
+<style>body{font-family:system-ui,Arial,sans-serif;background:#071a33;color:#fff;margin:0;padding:32px}main{max-width:860px;margin:auto}h1{font-size:42px;line-height:1.05}.card{background:#0d2a52;border:1px solid #1e5aa8;border-radius:18px;padding:22px;margin:18px 0}label{display:block;margin:14px 0 6px;font-weight:700}select,input{width:100%;padding:12px;border-radius:10px;border:0;font-size:16px}button{background:#00c2ff;color:#04203d;border:0;padding:14px 22px;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer;margin-top:18px}pre{white-space:pre-wrap;background:#041226;padding:18px;border-radius:14px;line-height:1.55}.accent{color:#ffd60a}</style></head>
+<body><main>
+<p class="accent"><strong>HUSSAIN WEB SOLUTIONS</strong> · Build. Automate. Grow.</p>
+<h1>SaaS Dashboard Requirements Generator</h1>
+<p>Planning a school management system, hospital dashboard or shop ERP? Pick your system type and get a clear requirements brief you can send to any developer. No signup, nothing leaves your browser.</p>
+<div class="card">
+<label>Business or system name</label><input id="name" placeholder="e.g. Bright Future School">
+<label>System type</label><select id="type"><option>School management system</option><option>Hospital management system</option><option>Shop / retail ERP</option><option>Custom SaaS dashboard</option></select>
+<label>Main users</label><select id="users"><option>Admin, staff and customers</option><option>Admin only</option><option>Admin, managers and staff</option><option>Multi-branch teams</option></select>
+<button onclick="gen()">Generate my requirements brief</button>
+<button onclick="copyBrief()">Copy brief</button>
+</div>
+<pre id="out">Your brief will appear here.</pre>
+<p>Built by M Hussain Masood, Founder of Hussain Web Solutions. WordPress, Shopify, WooCommerce, SaaS dashboards and AI automation for UK, UAE, Pakistan and global remote buyers. Demo systems use demo data only.</p>
+</main>
+<script>
+const mods={
+"School management system":["Students and admissions","Classes, timetable and attendance","Fees, invoices and receipts","Exams, results and report cards","Teachers and staff roles","Parent portal and notices"],
+"Hospital management system":["Patients and appointments","Doctors and staff roles","Billing and payments","Pharmacy and inventory","Reports and daily summaries","Patient history records"],
+"Shop / retail ERP":["Products and inventory","Sales, POS and invoices","Customers and suppliers","Purchases and stock alerts","Daily profit and sales reports","Staff roles and permissions"],
+"Custom SaaS dashboard":["User accounts and roles","Core records and search","Dashboard cards and charts","Reports and exports","Subscription and billing","Notifications and audit log"]};
+function gen(){const n=document.getElementById('name').value||'My Business';const t=document.getElementById('type').value;const u=document.getElementById('users').value;
+document.getElementById('out').textContent=`SaaS REQUIREMENTS BRIEF\nBusiness: ${n}\nSystem: ${t}\nUsers: ${u}\n\nCore modules:\n`+mods[t].map((m,i)=>`${i+1}. ${m}`).join('\n')+`\n\nMust-have checks:\n- Secure login with separate role permissions\n- Search, filters and printable reports\n- Backup and data export\n- Mobile-friendly dashboard\n- Clear demo data labelled as demo\n- Training notes for staff\n\nQuestions for your developer:\n- What is included in the first version?\n- How are users, roles and billing handled?\n- What support is included after launch?`;}
+function copyBrief(){navigator.clipboard.writeText(document.getElementById('out').textContent);}
+</script></body></html>
